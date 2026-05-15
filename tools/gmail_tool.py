@@ -4,9 +4,10 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
+from email.mime.text import MIMEText
 
 # Gmail API scope
-SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
+SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]
 
 # Authenticate Gmail
 def authenticate_gmail():
@@ -77,3 +78,31 @@ def get_unread_emails():
         email_data.append(subject)
 
     return email_data
+
+# Send email function
+def send_email(to_email, subject, body):
+
+    service = authenticate_gmail()
+
+    # Create email message
+    message = MIMEText(body)
+
+    message["to"] = to_email
+    message["subject"] = subject
+
+    # Encode message
+    raw_message = base64.urlsafe_b64encode(
+        message.as_bytes()
+    ).decode()
+
+    send_message = {
+        "raw": raw_message
+    }
+
+    # Send email
+    sent_message = service.users().messages().send(
+        userId="me",
+        body=send_message
+    ).execute()
+
+    return sent_message
