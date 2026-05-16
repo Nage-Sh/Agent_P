@@ -52,14 +52,10 @@ elif selected_agent == "BROWSER_AGENT":
 
     print("\n===== BROWSER AGENT =====")
 
-    response = handle_browser_task(
-        user_task=user_input,
-        web_data=mock_web_data
-    )
+    response = handle_browser_task(user_input)
 
     print("\nAgent P:")
     print(response)
-
 # GENERAL AGENT
 else:
 
