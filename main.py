@@ -1,6 +1,13 @@
 from agents.orchestrator import route_mission
 from agents.email_agent import handle_email_task
 from agents.browser_agent import handle_browser_task
+from memory.memory_manager import (
+    initialize_memory,
+    save_mission,
+    get_recent_missions
+)
+
+initialize_memory()
 
 # Mock email data
 mock_email = """
@@ -34,18 +41,21 @@ selected_agent = route_mission(user_input)
 print("\n===== ORCHESTRATOR =====")
 print(f"Selected Agent: {selected_agent}")
 
-# EMAIL AGENT
+# Email Agent
 if selected_agent == "EMAIL_AGENT":
 
     print("\n===== EMAIL AGENT =====")
 
-    response = handle_email_task(
-        user_task=user_input,
-        email_data=mock_email
-    )
+    response = handle_email_task(user_input)
 
     print("\nAgent P:")
     print(response)
+
+    save_mission(
+    user_input,
+    selected_agent,
+    response
+)
 
 # BROWSER AGENT
 elif selected_agent == "BROWSER_AGENT":
@@ -56,6 +66,13 @@ elif selected_agent == "BROWSER_AGENT":
 
     print("\nAgent P:")
     print(response)
+
+    save_mission(
+    user_input,
+    selected_agent,
+    response
+)
+    
 # GENERAL AGENT
 else:
 
@@ -63,3 +80,16 @@ else:
 
     print("\nAgent P:")
     print("General operations module currently active.")
+
+print("\n===== RECENT MISSIONS =====\n")
+
+missions = get_recent_missions()
+
+for mission in missions:
+
+    print(f"""
+User Input: {mission[0]}
+Agent: {mission[1]}
+Response: {mission[2][:100]}
+Timestamp: {mission[3]}
+""")

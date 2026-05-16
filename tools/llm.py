@@ -36,7 +36,7 @@ def ask_agent_p(user_prompt, system_prompt=None):
 
             model="openrouter/owl-alpha",
 
-            max_tokens=300,
+            max_tokens=150,
 
             messages=messages
 

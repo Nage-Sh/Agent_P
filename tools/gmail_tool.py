@@ -50,7 +50,7 @@ def get_unread_emails():
     results = service.users().messages().list(
         userId="me",
         labelIds=["UNREAD"],
-        maxResults=5
+        maxResults=2
     ).execute()
 
     messages = results.get("messages", [])
@@ -71,13 +71,22 @@ def get_unread_emails():
         headers = payload["headers"]
 
         subject = "No Subject"
+        sender = "Unknown Sender"
 
         for header in headers:
+
             if header["name"] == "Subject":
                 subject = header["value"]
 
-        email_data.append(subject)
+            elif header["name"] == "From":
+                sender = header["value"]
 
+        email_summary = f"""
+        From: {sender}
+        Subject: {subject}
+        """
+
+        email_data.append(email_summary)
     return email_data
 
 # Send email function
