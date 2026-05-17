@@ -1,5 +1,11 @@
 # Agent P
 
+# 🕵️ Agent P
+
+<p align="center">
+  <img src="assets/picture/image.png" width="400">
+</p>
+
 Agent P is a multi-agent AI productivity and operations assistant inspired by **Perry the Platypus** from *Phineas and Ferb*.  
 The system is designed as a modular AI orchestration platform capable of handling real-world tasks such as:
 
@@ -112,4 +118,29 @@ Agent P was developed as an experimental AI systems engineering project to under
 
 The project emphasizes backend AI orchestration and systems engineering over traditional chatbot-focused implementations.
 
+# 📸 Application Screenshots
+
+## 🎛️ Mission Control Dashboard
+
+![Dashboard](assets/screenshots/dashboard.png)
+
+---
+
+## 📧 Email Operations Agent
+
+![Email Agent](assets/screenshots/email_agent.png)
+
+---
+
+## 🌐 Browser Intelligence Agent
+
+![Browser Agent](assets/screenshots/browser_agent.png)
+
+---
+
+## 💾 Memory of Agent
+
+![Memory](assets\screenshots\memory.png)
+
 [Refer this for Installation](installation.md)
+
